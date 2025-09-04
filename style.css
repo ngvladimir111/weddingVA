@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Caramel&family=Montserrat:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+
+/* --- Мягкий скроллинг страницы --- */
+html, body {
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #eaeaf2;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+/* --- Первый блок: Фото + Overlay --- */
+.wedding-card {
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.wedding-card__photo {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.wedding-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  text-align: center;
+  padding-top: 36px;
+  pointer-events: none;
+}
+.wedding-card__save {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: #fff;
+  font-weight: 400;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 16px #000;
+}
+.wedding-card__date {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 24px;
+  color: #fff;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+  text-shadow: 0 2px 16px #000;
+}
+.wedding-card__names {
+  font-family: 'Caramel', cursive;
+  font-size: 70px;
+  color: #fff;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 16px #000;
+  margin-top: -14px;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+/* --- Второй блок: Приглашение + Таймер --- */
+.invitation-content {
+  width: 100%;
+  max-width: 600px;
+  background: #f7f2ee;
+  text-align: center;
+  margin: 0 auto;
+  padding: 48px 24px 32px 24px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.invitation-subtitle {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #6c584c;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+.invitation-text {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #6c584c;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.invitation-divider {
+  width: 60px;
+  height: 2px;
+  background: #ded6c1;
+  margin: 0 auto 24px auto;
+}
+.timer-label {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #a59682;
+  margin-bottom: 10px;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+/* --- Таймер в стиле iOS --- */
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.timer-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 74px;
+  height: 74px;
+  min-width: 74px;
+  min-height: 74px;
+
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 14px 0 #ded6c155;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #232323;
+  font-size: 17px;
+  font-weight: 400;
+  margin: 0;
+  transition: box-shadow 0.25s, transform 0.22s;
+  will-change: box-shadow, transform;
+}
+
+.timer-block span {
+  font-size: 32px;
+  font-weight: 500;
+  color: #232323;
+  margin-bottom: 2px;
+  line-height: 1.1;
+  font-family: 'Inter', Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.timer-block:active {
+  box-shadow: 0 1px 4px 0 #ded6c188;
+  transform: scale(0.97);
+}
+
+/* --- Третий блок: Фото + текст с анимацией --- */
+.bottom-photo-block {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.bottom-photo-overlay {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.bottom-photo-img {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.bottom-photo-text {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  text-shadow: 0px 2px 16px #000, 0 2px 10px #333;
+  letter-spacing: 1px;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(14px);
+  transition: opacity 2.2s cubic-bezier(.5,1.7,.4,1), filter 2.2s cubic-bezier(.5,1.7,.4,1);
+}
+.bottom-photo-text span {
+  display: block;
+  font-size: 19px;
+  font-style: italic;
+  margin-top: 8px;
+  font-weight: 400;
+}
+.bottom-photo-text.animated {
+  opacity: 1;
+  filter: blur(0px);
+}
+
+/* --- Timing Block --- */
+.timing-block {
+  width: 100%;
+  max-width: 600px;
+  margin: 48px auto 0 auto;
+  background: #f7f2ee;
+  border-radius: 18px;
+  box-shadow: 0 3px 36px #ded6c118;
+  padding: 36px 20px 32px 20px;
+  text-align: center;
+  position: relative;
+}
+.timing-title {
+  font-family: 'Caramel', cursive;
+  font-size: 34px;
+  color: #6c584c;
+  margin-bottom: 18px;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.timing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.timing-item {
+  display: flex;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(60px) scale(0.96);
+  filter: blur(10px);
+  transition:
+    opacity 1.5s cubic-bezier(.56,.2,.3,1.1),
+    transform 1.7s cubic-bezier(.56,.2,.3,1.1),
+    filter 1.7s cubic-bezier(.56,.2,.3,1.1);
+}
+.timing-animated {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0px);
+}
+.ani-delay-1 { transition-delay: 0.15s; }
+.ani-delay-2 { transition-delay: 0.35s; }
+.ani-delay-3 { transition-delay: 0.55s; }
+.ani-delay-4 { transition-delay: 0.75s; }
+.ani-delay-5 { transition-delay: 0.95s; }
+.ani-delay-6 { transition-delay: 1.15s; }
+.timing-time {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 18px;
+  color: #a59682;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-right: 16px;
+  min-width: 32px;
+  border-left: 3px solid #ded6c1;
+  padding-left: 7px;
+  padding-top: 5px;
+}
+.timing-content {
+  text-align: left;
+  flex: 1;
+  padding-bottom: 2px;
+}
+.timing-main {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 20px;
+  color: #6c584c;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+.timing-desc {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 16px;
+  color: #6c584c;
+  font-weight: 400;
+  margin-bottom: 0;
+  margin-top: 0;
+  line-height: 1.5;
+}
+
+/* --- Тач-зоны --- */
+.button, .rsvp-btn, button, .timing-item {
+  min-height: 44px;
+  min-width: 44px;
+  /* Если появятся интерактивные элементы */
+}
+
+/* --- Адаптив --- */
+@media (max-width: 700px) {
+  .main-wrapper {
+    padding-left: 3vw;
+    padding-right: 3vw;
+  }
+  .wedding-card,
+  .invitation-content,
+  .bottom-photo-block,
+  .timing-block {
+    max-width: 100vw;
+    border-radius: 10px;
+  }
+  .wedding-card__names {
+    font-size: 48px;
+    letter-spacing: 1px;
+    margin-top: -8px;
+  }
+  .wedding-card__save,
+  .wedding-card__date {
+    font-size: 18px;
+  }
+  .invitation-subtitle {
+    font-size: 17px;
+  }
+  .invitation-text {
+    font-size: 16px;
+  }
+  .timer-block {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+  .timer-block span {
+    font-size: 21px;
+  }
+  .invitation-content {
+    padding: 24px 2vw 24px 2vw;
+  }
+  .bottom-photo-text {
+    font-size: 16px;
+  }
+  .bottom-photo-text span {
+    font-size: 13px;
+  }
+  .timing-block {
+    padding: 18px 2vw 18px 2vw;
+    margin-top: 28px;
+  }
+  .timing-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .timing-time {
+    font-size: 13px;
+    min-width: 22px;
+    margin-right: 9px;
+    border-left-width: 2px;
+    padding-left: 3px;
+    padding-top: 2px;
+  }
+  .timing-main {
+    font-size: 15px;
+  }
+  .timing-desc {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-wrapper {
+    padding-left: 2vw;
+    padding-right: 2vw;
+  }
+  .timer-block {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 12px;
+    border-radius: 10px;
+  }
+  .timer-block span {
+    font-size: 16px;
+  }
+}
+
+/* --- Поддержка prefers-reduced-motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .timing-item,
+  .timing-animated,
+  .bottom-photo-text,
+  .bottom-photo-text.animated {
+    transition: none !important;
+    filter: none !important;
+  }
+}
